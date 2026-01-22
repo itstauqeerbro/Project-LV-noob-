@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To do something</title>
+    <style>
+      input {
+        height: 40px;
+        width: 300px;
+        font-size: 18px;
+      }
+      #btn {
+        background-color: #fd5198;
+        color: rgb(24, 23, 23);
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        border: 2px solid transparent;
+        font-size: 17px;
+      }
+      #btn:active {
+        border: 2px solid rgb(46, 44, 44);
+      }
+    </style>
+  </head>
+  <body>
+    <h2>to do this</h2>
+    <form>
+      <input type="text" placeholder="Enter the task" name="input" />
+      <button id="btn">Add</button>
+      <br><br>
+    </form>
+
+    <script>
+       let body = document.querySelector("body")
+       let form =document.querySelector("form");
+
+      form.addEventListener("submit", (e)=>{
+           let input = document.querySelector("input");
+           let inputAdd = input.value;
+
+           if(inputAdd==""){
+               return
+           }
+
+           e.preventDefault()
+           let resultJar = document.createElement("div");
+           resultJar.style.display = "flex"
+           resultJar.style.gap = "3px"
+           let result = document.createElement("div");
+           let doneBtn = document.createElement("button");
+           doneBtn.textContent = "Done";
+
+           result.style.fontFamily = "fantasy"
+           result.style.fontSize = "18px"
+
+
+           let deleteBtn = document.createElement("button");
+           deleteBtn.textContent = "Delete"
+
+           body.append(resultJar);
+           resultJar.append(result, doneBtn, deleteBtn)
+           result.append(inputAdd)
+
+           doneBtn.addEventListener("click",()=>{
+              result.style.textDecoration = "line-through";
+              result.style.color = "#383737"
+              result.textContent = "✔ " + result.textContent;
+            })
+            deleteBtn.addEventListener("click",()=>{
+            resultJar.remove()})
+        })
+    </script>
+  </body>
+</html>

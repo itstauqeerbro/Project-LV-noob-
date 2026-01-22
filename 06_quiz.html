@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solve this Question</title>
+    <style>
+      body {
+        font-family: Georgia, "Times New Roman", Times, serif;
+        background-color: rgb(20, 24, 46);
+      }
+      .mcqs {
+        font-family: sans-serif;
+        font-weight: 600;
+      }
+      form {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        width: 500px;
+        background-color: rgb(255, 255, 255);
+        justify-self: center;
+        border-radius: 10px;
+      }
+      label {
+        margin-left: 16px;
+        display: flex;
+        gap: 5px;
+        margin-top: 9px;
+      }
+      .Question {
+        padding-left: 30px;
+      }
+      button {
+        height: 40px;
+        width: 85%;
+        margin: 15px auto;
+        background-color: #970f0f;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 15px;
+        color: white;
+        border-radius: 5px;
+        border: 2px solid white;
+      }
+      h3 {
+        color: rgb(20, 24, 46);
+        font-size: 19px;
+        padding: 20px 0 10px;
+        width: fit-content;
+        margin: auto;
+        font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS",
+          sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <form>
+      <h3>Solve this and take more Knowledge</h3>
+      <div class="Question">
+        <p class="mcqs">1. Which is the largest planet in solar system?</p>
+        <label> <input type="radio" name="q1" value="earth" /> Earth </label>
+        <label> <input type="radio" name="q1" value="mars" /> Mars </label>
+        <label> <input type="radio" name="q1" value="seturn" /> Seturn </label>
+        <label>
+          <input type="radio" name="q1" value="jupiter" /> Jupiter
+        </label>
+      </div>
+      <div class="Question">
+        <p class="mcqs">2. How many deys are there in a leap year?</p>
+        <label> <input type="radio" name="q2" value="264" /> 264 </label>
+        <label> <input type="radio" name="q2" value="365" /> 365 </label>
+        <label> <input type="radio" name="q2" value="366" /> 366 </label>
+        <label> <input type="radio" name="q2" value="367" /> 367 </label>
+      </div>
+      <div class="Question">
+        <p class="mcqs">3. What is the national animal of Pakistan?</p>
+        <label>
+          <input type="radio" name="q3" value="markhor" /> Markhor
+        </label>
+        <label> <input type="radio" name="q3" value="tiger" /> Tiger </label>
+        <label> <input type="radio" name="q3" value="lion" /> Lion </label>
+        <label>
+          <input type="radio" name="q3" value="platipus" /> Platipus
+        </label>
+      </div>
+      <div class="Question">
+        <p class="mcqs">4. What is the capital city of Pakistan?</p>
+        <label>
+          <input type="radio" name="q4" value="karachi" /> Karachi
+        </label>
+        <label>
+          <input type="radio" name="q4" value="islamabad" /> Islamabad
+        </label>
+        <label> <input type="radio" name="q4" value="lahore" /> Lahore </label>
+        <label> <input type="radio" name="q4" value="multan" /> Multan </label>
+      </div>
+      <div class="Question">
+        <p class="mcqs">5. Which gas do humans need for breathing ?</p>
+        <label> <input type="radio" name="q5" value="oxygen" /> Oxygen </label>
+        <label>
+          <input type="radio" name="q5" value="carbon dioxide" /> Carbon dioxide
+        </label>
+        <label>
+          <input type="radio" name="q5" value="nitrogen" /> Nitrogen
+        </label>
+        <label>
+          <input type="radio" name="q5" value="hydrogen" /> Hydrogen
+        </label>
+      </div>
+      <div class="Question">
+        <p class="mcqs">6. Which organ pumps blood in the human body?</p>
+        <label> <input type="radio" name="q6" value="heart" /> Heart </label>
+        <label> <input type="radio" name="q6" value="lungs" /> Lungs </label>
+        <label>
+          <input type="radio" name="q6" value="blood vassels" /> Blood vassels
+        </label>
+        <label>
+          <input type="radio" name="q6" value="artries" /> artries
+        </label>
+      </div>
+      <div class="Question">
+        <p class="mcqs">7. Which ocean is the largest in the world?</p>
+        <label> <input type="radio" name="q7" value="indian" /> indian </label>
+        <label>
+          <input type="radio" name="q7" value="pacific" /> pasific
+        </label>
+        <label>
+          <input type="radio" name="q7" value="athlentic" /> athlentic
+        </label>
+        <label> <input type="radio" name="q7" value="arctic" /> arctic </label>
+      </div>
+      <div class="Question">
+        <p class="mcqs">7. Which month has the fewest days?</p>
+        <label>
+          <input type="radio" name="q8" value="january" /> january
+        </label>
+        <label>
+          <input type="radio" name="q8" value="february" /> february
+        </label>
+        <label> <input type="radio" name="q8" value="march" /> March </label>
+        <label> <input type="radio" name="q8" value="april" /> April </label>
+      </div>
+      <button type="submit">Submit</button>
+    </form>
+    <script>
+      let form = document.querySelector("form");
+      let body = document.querySelector("body");
+      let result = document.createElement("p");
+      let warning = document.querySelector(".warning");
+      let genrate = document.querySelector("button");
+
+      body.append(result);
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const answers = {
+          q1: "jupiter",
+          q2: "366",
+          q3: "markhor",
+          q4: "islamabad",
+          q5: "oxygen",
+          q6: "heart",
+          q7: "pacific",
+          q8: "february",
+        };
+
+        // if the user not checked
+
+        let formData = new FormData(form);
+        let Marks = 0;
+
+        for (let [name, value] of formData.entries()) {
+          if (answers[name] === value) {
+            Marks += 2;
+          }
+        }
+        form.reset();
+        setTimeout(() => {
+          genrate.textContent = "Genrating...";
+          // alert(`You Have got ${Marks} out of 16`)
+        }, 200);
+        setTimeout(() => {
+          genrate.textContent = "submit";
+          alert(`You Have got ${Marks} out of 16`);
+          result.textContent = `You Have got ${Marks} out of 16`;
+          result.style.color = "white";
+          result.style.fontSize = "2rem";
+          result.style.fontFamily = "Trebuchet MS";
+        }, 1000);
+        form.reset();
+      });
+    </script>
+  </body>
+</html>

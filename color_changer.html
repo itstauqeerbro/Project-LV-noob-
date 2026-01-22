@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            display: flex;
+            height: 100vh;
+            align-items: center;
+            justify-content: center;
+            background-color: rgb(168, 168, 168);
+        }
+        button{
+            height: 38px;
+            width: 100px;
+            border-radius: 8px;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 580;
+            font-size: 16px;
+            border: none;
+        }
+        button:hover{
+            transition: all 0.2s;
+            transform: translateY(-2px);
+            box-shadow: 1px 1px 20px 2px rgb(31, 30, 30);
+        }
+        .container{
+            display: flex;
+            gap: 20px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+    <button id="red" style="background-color: red;">Red</button>
+    <button id="green" style="background-color: green;">Green</button>
+    <button id="orange" style="background-color: orange;">Orange</button>
+    <button id="blue" style="background-color: blue;">Blue</button>
+    <button id="#FF1493" style="background-color: #FF1493;">Pink</button>
+    </div>
+</body>
+<script>
+    const container = document.querySelector(".container");
+
+    container.addEventListener("click",(e)=>{
+        let btn = e.target
+        document.body.style.background = btn.id
+        console.log(e.target)
+    })
+</script>
+</html>
